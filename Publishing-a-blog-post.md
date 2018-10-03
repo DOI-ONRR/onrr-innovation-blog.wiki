@@ -108,7 +108,7 @@ If the post is formatted in Google Docs, you have a few options:
 
 If you're not comfortable writing in or converting the formatting to markdown, the editorial team will help you prepare the post for publication.
 
-#### Step 8: add front matter
+#### Step 8: add front matter (*editorial*, *publishing*)
 
 In our publishing environment, blog posts must be in [markdown](https://en.wikipedia.org/wiki/Markdown) format with appropriate front matter. Front matter refers to metadata at the top of the blog post that defines custom variables. For example, our blog template front matter defines the blog title, author(s), an excerpt, the date of publication, and tags. Front matter is set apart from the rest of the post with three dashes:
 
@@ -125,5 +125,24 @@ tags:
 - example
 ---
 ```
+##### About the excerpt
+Keep your excerpt short but informative. It should be no longer than a paragraph. The excerpt is displayed with the blog title and date on the homepage.
 
+***
 
+_The editorial team will complete the following steps._
+
+#### Step 9: publish, part 1 (*publishing*)
+Since we're managing the blog from a separate repository, there are two steps to publish a blog post.
+
+The first step is to commit it to the `onrr-innovation-blog` repository. That will keep our blog repo up to date.
+
+#### Step 10: publish, part 2 (*publishing*)
+Because we're not asking Federalist to build our blog from the blog repo (yet), we still need to add it to the `doi-extractives-data` repo. To do this:
+
+- make sure you've pulled the most recent version of the repo
+- make sure Gatsby is installed (if not, [install Gatsby](https://www.gatsbyjs.org/docs/)) and run `gatsby build` in the blog directory (`onrr-innovation-blog`) using the command line interface (you may also need to run `npm install`)
+- convey the contents of the `public` folder to the `blog` directory in `doi-extractives-data`
+- open a pull request to merge in the new blog post
+
+Since the `public` folder contains the compiled site – with static assets ready to serve – the post will be published upon the next site release.
