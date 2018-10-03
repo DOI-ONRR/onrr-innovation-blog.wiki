@@ -1,5 +1,5 @@
 
-## Purpose
+## Purpose of the blog
 The purpose of our innovation design blog is to share our user-centered design and development process at the Office of Natural Resources Revenue. The strategic purpose of the blog is to:
 
 - provide a venue for long-form publishing about our process, decision making, and workflow
@@ -35,7 +35,7 @@ We'll cover each aspect of the workflow step by step below.
 ### Steps
 
 #### Step 1: clone the blog repository (*publishing*, *optional*)
-This is an optional step for authors who want to manage most of the publication workflow on their own, as opposed to being dependent on the editorial team.
+This is an optional step for authors who want to manage most of the publication workflow on their own, as opposed to being dependent on the editorial team to format their post.
 
 This step requires [git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git). Git can be installed on its own or by installing [GitHub Desktop](https://desktop.github.com/).
 
@@ -53,7 +53,7 @@ Out team maintains a [content calendar](https://docs.google.com/spreadsheets/d/1
 For instance, if we're planning to publish disbursements data in late November, we can add the task of authoring a blog post about disbursements user research to the previous sprint. The post will be ready to publish when we publish the data.
 
 #### Step 3: add blog posts to sprints (*editorial*)
-We work in two-week sprints, so we should refer to the content calendar and create issues that we can add to sprints. We can assign authors in GitHub to those issues. Even though the blog is in a separate repository, we should use the [`doi-extractives-data` repository](https://github.com/ONRR/doi-extractives-data), so we can maintain our existing sprint workflow and tools (e.g. Waffle) to manage the publication of blog posts.
+We work in two-week sprints, so we should refer to the content calendar and create issues that we can add to sprints. We can assign authors in GitHub to those issues. Even though the blog is in a separate repository, we should use the [`doi-extractives-data` repository](https://github.com/ONRR/doi-extractives-data) so we can maintain our existing sprint workflow and tools (e.g. Waffle) to manage the publication of blog posts.
 
 #### Step 4: use Google Docs to write blog post (*editorial*, *publishing*)
 In a perfect world, we would use one software tool to draft, review, and publish a blog post. Unfortunately, we don't have a single tool that fulfills all of the requirements of our workflow.
@@ -61,19 +61,56 @@ In a perfect world, we would use one software tool to draft, review, and publish
 We'll use Google Docs to write our draft blog posts, for these reasons:
 
 - provides a real-time, collaborative environment for writing, editing, and commenting
-- our whole team has default access to Google Docs, so we don't need to work with IT to secure new software
+- our whole team has default access to Google Docs, so we don't need to work with IT to install new software
 - tracks revisions, so we can easily revert to a previous version
 - can export to multiple formats, some of which are relatively easy to convert to markdown (more on markdown later)
 
 When setting up the Google Doc, the author should share the doc with coauthors (if multiple authors) and the editorial team.
 
-#### Step 4: refer to content guide
-While writing – or following the completion of a first draft – authors should [refer to the NRRD content guide](https://github.com/ONRR/doi-extractives-data/wiki/Content-guide) for guidance on punctuation, capitalization, and vocabulary, among other things. We'll use the NRRD content guide at first and determine if we need a custom guide for the blog as we test this workflow over time.
+**Formatting a post**:
+The author(s) can choose to format the post using default features in Google Docs (e.g. headings, bullets, links, styling), _or_ format the post using [markdown](https://www.markdowntutorial.com/). The post will eventually need to be converted to markdown, either manually or by using a tool such as [pandoc](https://pandoc.org/). There are advantages to each approach. If you use the default Google Docs formatting (instead of markdown), 
 
-#### Step 5: 
+#### Step 4: refer to content guide (*editorial*)
+While writing – or following the completion of a first draft – authors should [refer to the NRRD content guide](https://github.com/ONRR/doi-extractives-data/wiki/Content-guide) for guidance on punctuation, capitalization, and vocabulary, among other things. We'll use the NRRD content guide for the blog as well, and we'll determine if we need a custom guide for the blog as we use this workflow.
 
+#### Step 5: update the GitHub issue (*editorial, publication*)
+When the draft post is complete in Google Docs, the author(s) should update the GitHub issue (in the `doi-extractives-data` repository) with the status and request a review by the editorial team ([Ryan](https://github.com/brentryanjohnson) and [Jennifer](https://github.com/jennmalcolm)). Since you won't be submitting a pull request at this stage (the blog is in a different repository), just `@` tag the editorial team in an issue comment with the status.
 
-In our publishing environment, blog posts must be in [markdown](https://en.wikipedia.org/wiki/Markdown) format with appropriate front matter. Front matter refers to metadata at the top of the blog post that defines custom variables. For example, our blog template front matter defines the blog title, author(s), an excerpt, and the date of publication. Front matter is set apart from the rest of the post with three dashes:
+```
+My [draft blog post on accessible web content](#) (limited access) is finished! Please review it, @jennmalcolm and @brentryanjohnson.
+``` 
+Cool. Remember to mark Google Docs as "limited access," since outside observers will not be able to access them, per the Department of the Interior's restrictions.
+
+#### Step 6: edit and iterate (*editorial*)
+The review process is a collaborative effort between the editorial team and the author(s). The process may be real-time coworking or independent commenting and iteration.
+
+The duration of the review-and-iterate process will depend on the post subject matter, the length and complexity of the content, and the availability of team members. Ideally, the process is complete within a given a two-week sprint. Regardless of duration, the process should result in a final version approved for publication.
+
+#### Step 7: convert to markdown and publish (*publishing*)
+
+##### If the post is already formatted with markdown
+Preparing the post for publication is dependent on the format of the original Google Doc. If the Google Doc content is formatted in markdown, this may simply require copying and pasting the content into a plain-text file in the cloned version of the blog repository. Since our blog uses clean URLs, a new directory will need to be created in the `pages` directory. A sample file path for a blog post may be something like this:
+
+`onrr-innovation-blog`-->`src`-->`pages`-->`my-awesome-blog-post`-->`my-post.md`
+
+Even if the post was formatted markdown to start, images will need to be moved into the same directory as the markdown file. To include an image, move it into the same directory at the post (in this case, `my-awesome-blog-post`) and reference it in markdown:
+
+`![Text describing my awesome image for screenreaders](./my-awesome-image-name.jpg)`
+
+Double-check the formatting of the content. Pay particular attention to bullet styling, if used. If Google Docs converted markdown bullets to Google Docs bullets, you'll need to convert them back to markdown.
+
+##### If the post needs to be converted to markdown
+If the post is formatted in Google Docs, you have a few options:
+
+- Ask someone on the team to convert it to markdown and prepare it for publication
+- Manually reformat to markdown yourself
+- Use a tool like pandoc to convert it, then audit the formatting for fidelity to the original structure (if you need help installing and/or using pandoc, request help from the editorial team)
+
+If you're not comfortable writing in or converting the formatting to markdown, the editorial team will help you prepare the post for publication.
+
+#### Step 8: add front matter
+
+In our publishing environment, blog posts must be in [markdown](https://en.wikipedia.org/wiki/Markdown) format with appropriate front matter. Front matter refers to metadata at the top of the blog post that defines custom variables. For example, our blog template front matter defines the blog title, author(s), an excerpt, the date of publication, and tags. Front matter is set apart from the rest of the post with three dashes:
 
 ```
 ---
