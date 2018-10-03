@@ -11,5 +11,7 @@ The purpose of our innovation design blog is to share our user-centered design a
 
 ## Blog development environment
 
+Our blog is built with [GatsbyJS](https://www.gatsbyjs.org/). We built the blog in Gatsby as we simultaneously migrate the NRRD codebase from Jekyll to Gatsby.
 
+While the blog is published on the same domain as NRRD, we manage the workflow for it in a separate GitHub repository. Although blog posts offer a backdrop of work related to NRRD development, the blog's purpose and workflow are distinct from NRRD.
 
