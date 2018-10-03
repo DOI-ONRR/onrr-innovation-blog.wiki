@@ -1,4 +1,3 @@
-# Publishing a blog post
 
 ## Blog purpose
 The purpose of our innovation design blog is to share our user-centered design and development process at the Office of Natural Resources Revenue. The strategic purpose of the blog is to:
