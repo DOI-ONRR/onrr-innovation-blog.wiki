@@ -30,7 +30,7 @@ We'll cover each aspect of the workflow step by step below.
 - **Product owner and chief editor**: Jennifer Malcolm, product manager at the Office of Natural Resources Revenue
 
 #### Authors
-- **Authors**: the entire Information and Data Management team is welcome to submit ideas for blog posts and author them, with approval and support from the editorial team. The editorial team encourages 
+- **Authors**: the entire Information and Data Management team is welcome to submit ideas for blog posts and author them, with approval and support from the editorial team. The editorial team encourages the submission of topics from any and all Information and Data Management team members.
 
 ### Steps
 
@@ -125,6 +125,27 @@ tags:
 - example
 ---
 ```
+
+If you haven't authored a blog post for this site before, you'll also need to be added to the `author.yml` file. This file is located in `src`-->`data`-->`author.yml`. It includes three lines:
+
+- `id` (your name, written the same way as you'll use in the post front matter)
+- 'bio' (use the same format as the others listed)
+- 'pic' (the path to your profile photo, which needs to be cropped to a circle and sized to `104px` by `104px`)
+
+```
+- id: Ryan Johnson
+  bio: content strategist at the Office of Natural Resources Revenue
+  pic: /img/ryan-pic.jpg
+
+- id: Jennifer Malcolm
+  bio: product manager at the Office of Natural Resources Revenue
+  pic: /img/jennifer-pic.jpg
+```
+
+You, or the editorial team, will need to add your properly formatted profile photo to this directory: `static`-->`img`
+
+The blog software uses the `id` to map to the list of authors in the front matter, and it automatically pulls the other fields into the blog post template.
+
 ##### About the excerpt
 Keep your excerpt short but informative. It should be no longer than a paragraph. The excerpt is displayed with the blog title and date on the homepage.
 
