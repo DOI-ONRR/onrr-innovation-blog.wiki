@@ -68,9 +68,9 @@ We'll use Google Docs to write our draft blog posts, for these reasons:
 When setting up the Google Doc, the author should share the doc with coauthors (if multiple authors) and the editorial team.
 
 **Formatting a post**:
-The author(s) can choose to format the post using default features in Google Docs (e.g. headings, bullets, links, styling), _or_ format the post using [markdown](https://www.markdowntutorial.com/). The post will eventually need to be converted to markdown, either manually or by using a tool such as [pandoc](https://pandoc.org/). There are advantages to each approach. If you use the default Google Docs formatting (instead of markdown), 
+The author(s) can choose to format the post using default features in Google Docs (e.g. headings, bullets, links, styling), _or_ format the post using [markdown](https://www.markdowntutorial.com/). The post will eventually need to be converted to markdown, either manually or by using a tool such as [pandoc](https://pandoc.org/). There are advantages to each approach. If you use the default Google Docs formatting (instead of markdown), build time into the publication process to convert the document to markdown.
 
-#### Step 4: refer to content guide (*editorial*)
+**Refer to content guide**:
 While writing – or following the completion of a first draft – authors should [refer to the NRRD content guide](https://github.com/ONRR/doi-extractives-data/wiki/Content-guide) for guidance on punctuation, capitalization, and vocabulary, among other things. We'll use the NRRD content guide for the blog as well, and we'll determine if we need a custom guide for the blog as we use this workflow.
 
 #### Step 5: update the GitHub issue (*editorial, publication*)
