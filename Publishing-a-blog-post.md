@@ -12,7 +12,7 @@ The purpose of our innovation design blog is to share our user-centered design a
 
 Our blog is built with the open source site generator [GatsbyJS](https://www.gatsbyjs.org/). We built the blog in Gatsby as we simultaneously migrate the NRRD codebase from Jekyll to Gatsby.
 
-While the blog is published on the same domain as NRRD, we manage the workflow for it in a separate GitHub repository. Although blog posts offer a backdrop of work related to NRRD development, the blog's purpose and workflow are distinct from NRRD.
+The blog is published on the same domain as NRRD (revenuedata.doi.gov/blog), and we manage the workflow for it in the same GitHub repository ([github/onrr/doi-extractives-data](https://github.com/ONRR/doi-extractives-data)). The blog is in a directory called `blog-site`. We manage the workflow in this folder of the NRRD repository; [Federalist](https://federalist.18f.gov/) builds the site and serves it at revenuedata.doi.gov/blog.
 
 ## Workflow
 
@@ -34,7 +34,7 @@ We'll cover each aspect of the workflow step by step below.
 
 ### Steps
 
-#### Step 1: clone the blog repository (*publishing*, *optional*)
+#### Step 1: clone the repository (*publishing*, *optional*)
 This is an optional step for authors who want to manage most of the publication workflow on their own, as opposed to being dependent on the editorial team to format their post.
 
 This step requires [git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git). Git can be installed on its own or by installing [GitHub Desktop](https://desktop.github.com/).
@@ -43,17 +43,17 @@ Most of the team already has git, as it's required software to work on NRRD. If 
 
 Once you have git and/or GitHub Desktop installed, you can clone the blog repository using this command in the command line interface (Terminal on macOS; PowerShell on Windows):
 
-`git -c http.sslVerify=false clone https://github.com/ONRR/onrr-innovation-blog.git`
+`git -c http.sslVerify=false clone https://github.com/ONRR/doi-extractives-data.git`
 
 You can also use the "Clone or download" button in GitHub.
 
 #### Step 2: content calendar (*editorial*)
-Out team maintains a [content calendar](https://docs.google.com/spreadsheets/d/1H4f31rZN-d6hXnumW90FAMEqO4JFt6tK3llAfpM5bJI/edit?usp=sharing) (limited access) for the purpose of planning and coordinating data content publication, social media, press releases, and other outreach efforts. The first step in the workflow is to review this content calendar for opportunities to coordinate blog posts with other team activities or opportunities.
+Our team maintains a [content calendar](https://docs.google.com/spreadsheets/d/17otYr_Znm6AW4zXIrB9-XjGO8LgRYNFu1IreX-WnXBI/edit?usp=sharing) (limited access) for the purpose of planning and coordinating data and content publication, social media, press releases, and other outreach efforts. The first step in the workflow is to review this content calendar for opportunities to coordinate blog posts with other team activities or opportunities.
 
-For instance, if we're planning to publish disbursements data in late November, we can add the task of authoring a blog post about disbursements user research to the previous sprint. The post will be ready to publish when we publish the data.
+For instance, if we're planning to publish disbursements data in late December, we can add the task of authoring a blog post about disbursements user research to the previous sprint. The post will be ready to publish when we publish the data.
 
 #### Step 3: add blog posts to sprints (*editorial*)
-We work in two-week sprints, so we should refer to the content calendar and create issues that we can add to sprints. We can assign authors in GitHub to those issues. Even though the blog is in a separate repository, we should use the [`doi-extractives-data` repository](https://github.com/ONRR/doi-extractives-data) so we can maintain our existing sprint workflow and tools (e.g. Waffle) to manage the publication of blog posts.
+We work in two-week sprints, so we should refer to the content calendar and create issues that we can add to sprints. We can assign authors in GitHub to those issues. Since the blog is in the same repository as the site, we can apple our existing sprint workflow and tools (e.g. Waffle) to manage the publication of blog posts.
 
 #### Step 4: use Google Docs to write blog post (*editorial*, *publishing*)
 In a perfect world, we would use one software tool to draft, review, and publish a blog post. Unfortunately, we don't have a single tool that fulfills all of the requirements of our workflow.
@@ -74,12 +74,12 @@ The author(s) can choose to format the post using default features in Google Doc
 While writing – or following the completion of a first draft – authors should [refer to the NRRD content guide](https://github.com/ONRR/doi-extractives-data/wiki/Content-guide) for guidance on punctuation, capitalization, and vocabulary, among other things. We'll use the NRRD content guide for the blog as well, and we'll determine if we need a custom guide for the blog as we use this workflow.
 
 #### Step 5: update the GitHub issue (*editorial, publication*)
-When the draft post is complete in Google Docs, the author(s) should update the GitHub issue (in the `doi-extractives-data` repository) with the status and request a review by the editorial team ([Ryan](https://github.com/brentryanjohnson) and [Jennifer](https://github.com/jennmalcolm)). Since you won't be submitting a pull request at this stage (the blog is in a different repository), just `@` tag the editorial team in an issue comment with the status.
+When the draft post is complete in Google Docs, the author(s) should update the GitHub issue (in the `doi-extractives-data` repository) with the status and request a review by the editorial team ([Ryan](https://github.com/brentryanjohnson) and [Jennifer](https://github.com/jennmalcolm)).
 
 ```
 My [draft blog post on accessible web content](#) (limited access) is finished! Please review it, @jennmalcolm and @brentryanjohnson.
 ``` 
-Cool. Remember to mark Google Docs as "limited access," since outside observers will not be able to access them, per the Department of the Interior's restrictions.
+Cool. Remember to mark Google Docs as "limited access," since outside observers will not be able to access it because of the Department of the Interior's restrictions.
 
 #### Step 6: edit and iterate (*editorial*)
 The review process is a collaborative effort between the editorial team and the author(s). The process may be real-time coworking or independent commenting and iteration.
@@ -89,9 +89,9 @@ The duration of the review-and-iterate process will depend on the post subject m
 #### Step 7: convert to markdown and publish (*publishing*)
 
 ##### If the post is already formatted with markdown
-Preparing the post for publication is dependent on the format of the original Google Doc. If the Google Doc content is formatted in markdown, this may simply require copying and pasting the content into a plain-text file in the cloned version of the blog repository. Since our blog uses clean URLs, a new directory will need to be created in the `pages` directory. A sample file path for a blog post may be something like this:
+Preparing the post for publication is dependent on the format of the original Google Doc. If the Google Doc content is formatted in markdown, this may simply require copying and pasting the content into a plain-text file in the cloned version of the repository. Since our blog uses clean URLs, a new directory will need to be created in the `pages` directory. A sample file path for a blog post may be something like this:
 
-`onrr-innovation-blog`-->`src`-->`pages`-->`my-awesome-blog-post`-->`my-post.md`
+`doi-extractives-data`-->`blog-site`-->`src`-->`pages`-->`my-awesome-blog-post`-->`index.md`
 
 Even if the post was formatted markdown to start, images will need to be moved into the same directory as the markdown file. To include an image, move it into the same directory at the post (in this case, `my-awesome-blog-post`) and reference it in markdown:
 
@@ -126,7 +126,7 @@ tags:
 ---
 ```
 
-If you haven't authored a blog post for this site before, you'll also need to be added to the `author.yml` file. This file is located in `src`-->`data`-->`author.yml`. It includes three lines:
+If you haven't authored a blog post for this site before, you'll also need to be added to the `author.yml` file. This file is located in `blog-site`-->`src`-->`data`-->`author.yml`. It includes three lines:
 
 - `id` (your name, written the same way as you'll use in the post front matter)
 - 'bio' (use the same format as the others listed)
@@ -142,7 +142,7 @@ If you haven't authored a blog post for this site before, you'll also need to be
   pic: /img/jennifer-pic.jpg
 ```
 
-You, or the editorial team, will need to add your properly formatted profile photo to this directory: `static`-->`img`
+You, or the editorial team, will need to add your properly formatted profile photo to this directory: `blog-site`-->`static`-->`img`
 
 The blog software uses the `id` to map to the list of authors in the front matter, and it automatically pulls the other fields into the blog post template.
 
@@ -154,9 +154,9 @@ Keep your excerpt short but informative. It should be no longer than a paragraph
 _The editorial team will complete the following steps._
 
 #### Step 9: publish, part 1 (*publishing*)
-Since we're managing the blog from a separate repository, there are two steps to publish a blog post.
+Since we're managing the blog in the NRRD repository, we will release new posts when we release NRRD site versions (usually every two weeks).
 
-The first step is to commit it to the `onrr-innovation-blog` repository. That will keep our blog repo up to date.
+The first step is to create a branch with the new blog post and commit the changes to the `doi-extractives-data` repository.
 
 #### Step 10: publish, part 2 (*publishing*)
 Because we're not asking Federalist to build our blog from the blog repo (yet), we still need to add it to the `doi-extractives-data` repo. To do this:
