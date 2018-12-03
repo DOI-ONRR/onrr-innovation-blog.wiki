@@ -163,6 +163,7 @@ If you want to preview your blog post on your computer, you will need to install
 To preview your post, make sure you're in the NRRD repository on your computer and run the following commands in Powershell (or another command line tool):
 
 - `cd blog-site` (changes directory to the blog)
+- `npm install` (installs the necessary software dependencies for the site)
 - `gatsby develop` (builds the site and launches a local server with the built site)
 - Go to `localhost:8000` in your browser
 
