@@ -88,6 +88,8 @@ The duration of the review-and-iterate process will depend on the post subject m
 
 #### Step 7: convert to markdown and publish (*publishing*)
 
+To start, you should create a new git branch on your local machine. Branch off `dev` and name the branch something descriptive, such as `blog-homepage-redesign`. Start the branch name with the word 'blog' so we know it's a post just by looking at the blog name.
+
 ##### If the post is already formatted with markdown
 Preparing the post for publication is dependent on the format of the original Google Doc. If the Google Doc content is formatted in markdown, this may simply require copying and pasting the content into a plain-text file in the cloned version of the repository. Since our blog uses clean URLs, a new directory will need to be created in the `pages` directory. A sample file path for a blog post may be something like this:
 
@@ -156,14 +158,30 @@ _The editorial team will complete the following steps._
 #### Step 9: publish, part 1 (*publishing*)
 Since we're managing the blog in the NRRD repository, we will release new posts when we release NRRD site versions (usually every two weeks).
 
-The first step is to create a branch with the new blog post and commit the changes to the `doi-extractives-data` repository.
+If you want to preview your blog post on your computer, you will need to install [GatsbyJS](https://www.gatsbyjs.org/docs/) (if you haven't already). You will also need to install [node.js](https://nodejs.org/en/), which should include [npm](https://www.npmjs.com/).
+
+To preview your post, make sure you're in the NRRD repository on your computer and run the following commands in Powershell (or another command line tool):
+
+- `cd blog-site` (changes directory to the blog)
+- `gatsby develop` (builds the site and launches a local server with the built site)
+- Go to `localhost:8000` in your browser
+
+You should see the site, with your shiny new blog post listed! Proof read your post and make sure the images are loading in properly.
 
 #### Step 10: publish, part 2 (*publishing*)
-Because we're not asking Federalist to build our blog from the blog repo (yet), we still need to add it to the `doi-extractives-data` repo. To do this:
+Once your blog post is ready to go, you can commit the post to your branch and push the branch to the remote repository:
 
-- make sure you've pulled the most recent version of the repo
-- make sure Gatsby is installed (if not, [install Gatsby](https://www.gatsbyjs.org/docs/)) and run `gatsby build` in the blog directory (`onrr-innovation-blog`) using the command line interface (you may also need to run `npm install`)
-- convey the contents of the `public` folder to the `blog` directory in `doi-extractives-data`
-- open a pull request to merge in the new blog post
+- `git add blog-branch-name` (Stages the post to prepare the commit)
+- `git commit -m "Adds blog post on our homepage redesign"`
+- `git push origin blog-branch-name`
 
-Since the `public` folder contains the compiled site – with static assets ready to serve – the post will be published upon the next site release.
+Then you can open a pull request in GitHub and flag `@jennmalcolm` and `@brentryanjohnson` to review
+
+#### Step 11: relax and revel in your blog skills
+You've done it! Now you can relax, pet a dog, go for a walk, or start another blog post!
+
+A few notes:
+
+- To make it easier to start your blog post in markdown, you can copy and paste and existing post directory and edit the name and contents.
+- A previous version of this documentation assumed the blog workflow would be managed in a different repository. This documentation (12/3/18) updates that workflow.
+- The blog is a work in progress. We will continue to tweak the styling and layout as we go along.
